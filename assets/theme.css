@@ -1,0 +1,13 @@
+body {margin:0;background:#081622;color:#edf5ff;font:16px system-ui,sans-serif}
+.shell {max-width:1240px;margin:auto;padding:36px 5vw}
+.tag {color:#42dec1;letter-spacing:3px;font:bold 13px monospace}
+h1 {font-size:clamp(38px,5vw,64px);letter-spacing:-3px;margin:6px 0}
+p {color:#bbcdde;margin:0 0 24px}
+.Select {max-width:620px;color:#102333;margin-bottom:24px}
+.Select-control {border-radius:8px}
+.rc-slider-mark-text {color:#bbcdde}
+.charts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.dash-graph {border-radius:16px;overflow:hidden;border:1px solid #20394d}
+#alert-box {color:#ffae73}
+#confidence-list {line-height:1.8}
+@media(max-width:800px){.charts{grid-template-columns:100%}.rc-slider-mark-text:nth-child(even){display:none}}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+audio_files/
+spectrograms/
+*.wav
+*.tflite
+.DS_Store

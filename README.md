@@ -48,6 +48,25 @@ Use a separate Python 3.11 environment with microphone access and PortAudio avai
 
 The expected input is a normalized 128 × 128 RGB image with a batch dimension. Output order is **Busy street, Construction, Park**. Model weights are absent, so inference has not been validated. The dashboard uses its own four labels. Connecting the two requires a shared label set and timestamped events with location and calibrated sound levels.
 
+## How to verify the audio classifier
+
+The [design report, pp. 22–24](docs/design-report.pdf#page=22) describes a test plan. The public files do not include a trained model, training notebook or held-out prediction log. **No classifier accuracy has been verified from these files.** A confidence score describes one prediction. Accuracy needs independently labelled examples. The simulated map cannot supply these labels.
+
+The [evaluation script](audio/evaluate.py) scores existing predictions without starting the microphone. It uses only the Python standard library.
+
+1. Keep all segments from the same original recording in one split. Reserve test recordings before training or tuning.
+2. Prepare a private CSV with header `clip_id,actual,predicted`. Use one unique ID per held-out five-second clip. Use the exact labels `Busy street`, `Construction` and `Park`. Get the actual label independently and the prediction from the model.
+3. From the repository root, run the scorer and its unit tests.
+
+```sh
+python audio/evaluate.py heldout.csv
+python -m unittest discover -s audio -p "test_evaluate.py" -v
+```
+
+The output includes clip counts, overall accuracy, precision and recall by class, and a confusion matrix with actual labels as rows. Undefined ratios appear as `null`. The script rejects duplicate IDs and unknown labels. It cannot check how the dataset was split. The small invented unit tests check arithmetic only.
+
+When reporting an experiment, include the dataset source, recording split, test count, model version and aggregate output. Keep identifiable recordings private.
+
 ## Project team
 
 ECTE 351 · Engineering Design and Management 3  
